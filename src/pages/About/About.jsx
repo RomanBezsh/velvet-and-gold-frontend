@@ -5,7 +5,6 @@ import aboutTeamPhoto from '../../assets/about-team.png';
 const Diamond = () => <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 17h32l-16 22L8 17Zm0 0 8-9h16l8 9M16 8l8 31 8-31M8 17h32M16 8l8 9 8-9"/></svg>;
 const Scale = () => <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7v32M12 40h24M16 11h16M8 15h32M12 15 5 29h14l-7-14Zm24 0-7 14h14l-7-14ZM5 29c2 5 12 5 14 0m10 0c2 5 12 5 14 0"/></svg>;
 const Heart = () => <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 39 8 23C-1 13 12 3 24 16 36 3 49 13 40 23L24 39Z"/><path d="m15 25 7-5 5 5 6-4"/></svg>;
-const Picture = () => <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3"/><circle cx="17" cy="19" r="3"/><path d="m9 34 11-11 8 8 5-5 7 8"/></svg>;
 
 const principles = [
   { title: 'Якість', description: 'Контроль і сертифікація кожного виробу', Icon: Diamond },

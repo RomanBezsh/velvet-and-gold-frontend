@@ -1,23 +1,2 @@
-import Home from "./pages/Home";
-import About from "./pages/About/About";
-import Contacts from "./pages/Contacts/Contacts";
-import Header from "./components/Header/Header";
-import Footer from "./components/Footer/Footer";
-import { Route, Routes } from "react-router-dom";
-import "./styles/global.css";
-
-function App() {
-  return (
-    <div className="App">
-      <Header />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contacts" element={<Contacts />} />
-      </Routes>
-      <Footer />
-    </div>
-  );
-}
-
-export default App;
+import Home from './pages/Home';import About from './pages/About';import Catalog from './pages/Catalog';import Product from './pages/Product';import Favorites from './pages/Favorites';import Cart from './pages/Cart';import Checkout from './pages/Checkout';import Auth from './pages/Auth';import {Account,Orders,OrderDetail} from './pages/Account';import Contacts from './pages/Contacts';import Header from './components/Header/Header';import Footer from './components/Footer/Footer';import {ShopProvider,useShop} from './context/ShopContext';import './styles/global.css';import './styles/shop.css';
+function Pages(){const s=useShop();const path=location.pathname.replace(/\/$/,'')||'/';let page=path==='/about'?<About/>:path==='/contacts'?<Contacts/>:path==='/favorites'?<Favorites/>:path==='/cart'?<Cart/>:path==='/checkout'?<Checkout/>:path==='/login'?<Auth mode="login"/>:path==='/register'?<Auth mode="register"/>:path==='/forgot-password'?<Auth mode="forgot"/>:path==='/account'?<Account/>:path==='/orders'?<Orders/>:path.startsWith('/orders/')?<OrderDetail/>:path.startsWith('/product/')?<Product/>:path.startsWith('/catalog')||['/new','/promotions','/wedding'].includes(path)?<Catalog/>:<Home/>;return <div className="App"><Header/>{s.notice&&<div className="shop-toast" role="status">{s.notice}<button onClick={()=>s.setNotice('')}>×</button><a href="/cart">{s.t('Кошик','Cart')} →</a></div>}{page}<Footer/></div>};export default function App(){return <ShopProvider><Pages/></ShopProvider>}

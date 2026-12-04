@@ -1,0 +1,49 @@
+/* Каталог. Усі стилі обмежені класом catalog-, інші сторінки не змінюються. */
+.catalog-page{background:var(--color-bg-main);min-height:600px;padding:28px 0 70px;color:var(--color-dark-green)}
+.catalog-container{width:min(1280px,calc(100% - 48px));margin:0 auto}
+.catalog-breadcrumbs{display:flex;gap:10px;align-items:center;color:#8b8b82;font-size:12px;margin-bottom:20px}
+.catalog-breadcrumbs a{color:inherit;text-decoration:none}
+.catalog-heading{display:flex;gap:12px;align-items:baseline;margin-bottom:25px}
+.catalog-heading h1{font-size:46px;color:var(--color-emerald-green);font-family:var(--font-accent);font-weight:500}
+.catalog-heading>span{color:#85867d;font-size:12px}
+.catalog-layout{display:grid;grid-template-columns:225px minmax(0,1fr);gap:42px}
+.catalog-sidebar-title,.catalog-filter-group h3{font-family:var(--font-primary);font-size:13px;font-weight:700;letter-spacing:.07em}
+.catalog-sidebar-title{margin-bottom:13px}
+.catalog-filter-group{margin-bottom:20px}
+.catalog-filter-group h3{margin-bottom:12px}
+.catalog-checkbox{display:flex;align-items:center;gap:9px;margin:9px 0;color:#666960;font-size:13px;cursor:pointer}
+.catalog-checkbox input{width:15px;height:15px;accent-color:var(--color-emerald-green);cursor:pointer}
+.catalog-price-inputs{display:flex;gap:8px}.catalog-price-inputs input{width:50%;min-width:0;background:#fff;border:1px solid #dedbd3;padding:8px 6px;font:inherit;font-size:12px}
+.catalog-range{width:100%;margin:14px 0 0;accent-color:var(--color-emerald-green)}
+.catalog-sizes{display:flex;gap:6px;flex-wrap:wrap}.catalog-sizes button{border:1px solid #d9d6ce;background:#fff;padding:7px 10px;font-size:12px;color:#666}.catalog-sizes button.is-active{background:var(--color-emerald-green);color:white}
+.catalog-stock{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin:22px 0}.catalog-stock input{accent-color:var(--color-emerald-green);width:18px;height:18px}
+.catalog-reset{border:0;background:none;text-decoration:underline;font-size:12px;color:#7c796b;text-transform:none;letter-spacing:0}
+.catalog-tools{display:flex;justify-content:space-between;align-items:center;gap:15px;color:#7f8078;font-size:12px;margin:0 0 18px}.catalog-tools label{display:flex;gap:10px;align-items:center}.catalog-tools select{border:1px solid #dedbd3;background:#fff;padding:10px 14px;color:#666;font:inherit;font-size:12px;min-width:180px}
+.catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.catalog-card{background:#fff;border:1px solid #e8e4dc;min-width:0;overflow:hidden;display:flex;flex-direction:column}
+.catalog-card-picture{height:255px;position:relative;background:#f4f4f2;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.catalog-card-picture img{width:100%;height:100%;object-fit:contain}
+.catalog-card-badge{position:absolute;left:10px;top:10px;background:var(--color-emerald-green);padding:5px 8px;font-size:9px;color:#fff;letter-spacing:.05em}
+.catalog-card-body{padding:14px 15px 16px;display:flex;flex-direction:column;flex:1}
+.catalog-card-type{color:#9a988e;font-size:10px;letter-spacing:.06em}
+.catalog-card-body h3{font-size:13px;line-height:1.4;font-family:var(--font-primary);font-weight:500;margin:5px 0;color:#263c37;min-height:36px}
+.catalog-card-metal{font-size:11px;color:#8d8c84;margin-bottom:9px}
+.catalog-card-prices{display:flex;gap:9px;align-items:center;margin-top:auto;margin-bottom:13px}.catalog-card-prices strong{font-size:15px;color:var(--color-emerald-green)}.catalog-card-prices del{font-size:11px;color:#a8a59b}
+.catalog-card-buttons{display:flex;gap:10px}.catalog-buy{flex:1;background:var(--color-gold-base);color:#fff;border:0;padding:11px 4px;text-transform:none;font-size:12px;letter-spacing:0}.catalog-buy:hover{background:var(--color-gold-dark)}
+.catalog-favorite{border:0;background:transparent;color:var(--color-gold-base);font-size:29px;line-height:1;width:32px;padding:0}.catalog-favorite.is-active{color:#b36655}
+.catalog-pagination{display:flex;justify-content:center;gap:8px;margin:36px auto 0}.catalog-pagination button{background:#fff;border:1px solid #e5e2da;min-width:31px;height:33px;color:#71736a;font-size:12px}.catalog-pagination button.is-current{background:var(--color-emerald-green);color:#fff}.catalog-pagination button:disabled{opacity:.45;cursor:default}
+.catalog-empty{padding:55px 20px;text-align:center;color:#676}.catalog-empty button{background:none;border:none;text-decoration:underline;color:var(--color-emerald-green)}
+.catalog-notice{background:#fff;border:1px solid #c8a45d;color:var(--color-emerald-green);padding:10px 14px;font-size:12px;margin-bottom:14px;display:flex;justify-content:space-between}.catalog-notice button{border:0;background:none;font-size:20px}
+@media(max-width:1050px){.catalog-layout{grid-template-columns:195px minmax(0,1fr);gap:22px}.catalog-card-picture{height:200px}.catalog-grid{gap:14px}}
+@media(max-width:750px){.catalog-layout{grid-template-columns:1fr}.catalog-sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px}.catalog-sidebar-title{grid-column:1/-1}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-card-picture{height:230px}.catalog-tools{flex-wrap:wrap}.catalog-heading h1{font-size:38px}}
+@media(max-width:460px){.catalog-container{width:calc(100% - 24px)}.catalog-card-picture{height:170px}.catalog-grid{gap:10px}.catalog-card-body{padding:10px}.catalog-card-prices{flex-wrap:wrap}.catalog-tools select{min-width:140px}.catalog-heading h1{font-size:34px}}
+
+/* Фото заповнюють рамку, а не залишають сірі смуги з боків. */
+.catalog-card-picture{background:#fff;isolation:isolate}
+.catalog-card-picture img{object-fit:cover;object-position:center;transform:scale(1.10);background:#fff}
+.catalog-card:hover .catalog-card-picture img{transform:scale(1.14)}
+
+/* Показуємо прикраси повністю та без кольорових смуг навколо фото. */
+.catalog-card-picture{background:#fff;}
+.catalog-card-picture img{width:94%;height:94%;object-fit:contain;object-position:center;transform:none;background:#fff;}
+.catalog-card:hover .catalog-card-picture img{transform:scale(1.015);}

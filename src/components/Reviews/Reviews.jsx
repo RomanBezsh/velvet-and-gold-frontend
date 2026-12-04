@@ -1,3 +1,4 @@
+import {useShop} from '../../context/ShopContext';
 import './Reviews.css'
 
 const reviews = [
@@ -7,10 +8,11 @@ const reviews = [
 ]
 
 export default function Reviews() {
+ const {lang,t}=useShop();const english=[{name:"Olena K.",date:"12 September 2026",item:"Gold diamond ring",text:"I ordered an engagement ring. It arrived in a gift box with a certificate. The diamond sparkles beautifully and the service was quick."},{name:"Andriy M.",date:"3 October 2026",item:"Drop earrings",text:"Bought earrings as an anniversary gift. The team answered all my questions. Very pleased!"},{name:"Iryna L.",date:"28 September 2026",item:"Gold bracelet",text:"A lovely bracelet with an elegant look. Shipping took a little longer but it was worth the wait."}];
   return <section className="vg-reviews" id="reviews" aria-labelledby="vg-reviews-title">
     <div className="vg-reviews-inner">
-      <h2 id="vg-reviews-title" className="vg-reviews-title">Відгуки наших клієнтів</h2>
-      <div className="vg-reviews-grid">{reviews.map(review => <article className="vg-review" key={review.name}>
+      <h2 id="vg-reviews-title" className="vg-reviews-title">{t("Відгуки наших клієнтів","Customer reviews")}</h2>
+      <div className="vg-reviews-grid">{reviews.map((item,i) => {const review=lang==="en"?{...item,...english[i]}:item;return <article className="vg-review" key={review.name}>
         <span className="vg-review-quote" aria-hidden="true">“</span>
         <p className="vg-review-text">{review.text}</p>
         <div className="vg-review-bottom">
@@ -18,7 +20,7 @@ export default function Reviews() {
           <time className="vg-review-date">{review.date}</time>
         </div>
         <div className="vg-review-stars" aria-label={`${review.rating} із 5 зірок`}>{Array.from({length: 5}, (_, i) => <span className={i < review.rating ? 'is-active' : ''} key={i}>★</span>)}</div>
-      </article>)}</div>
+      </article>})}</div>
     </div>
   </section>
 }

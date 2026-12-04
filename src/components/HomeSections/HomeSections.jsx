@@ -1,3 +1,4 @@
+import {useShop} from '../../context/ShopContext';
 import { useEffect, useState } from 'react'
 import './HomeSections.css'
 
@@ -14,6 +15,7 @@ const categories = [
 ]
 
 export default function HomeSections() {
+  const {lang}=useShop();
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
   useEffect(() => {
@@ -26,19 +28,21 @@ export default function HomeSections() {
   return (
     <main className="vg-home-sections">
       <section className="vg-hero" aria-label="Ювелірні колекції" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false) }}>
-        <div className="vg-hero-track">
-          {banners.map((src, index) => <img key={src} className={`vg-hero-slide ${index === active ? 'is-active' : ''}`} src={src} alt={`Ювелірна колекція Velvet & Gold — банер ${index + 1}`} aria-hidden={index !== active} />)}
-        </div>
-        <button className="vg-hero-arrow vg-hero-prev" type="button" aria-label="Попередній банер" onClick={() => move(-1)}>‹</button>
-        <button className="vg-hero-arrow vg-hero-next" type="button" aria-label="Наступний банер" onClick={() => move(1)}>›</button>
-        <div className="vg-hero-dots" aria-label="Вибір банера">
-          {banners.map((src, index) => <button key={src} type="button" aria-label={`Показати банер ${index + 1}`} aria-current={index === active ? 'true' : undefined} className={`vg-hero-dot ${index === active ? 'is-active' : ''}`} onClick={() => setActive(index)} />)}
+        <div className="vg-hero-stage">
+          <div className="vg-hero-track">
+            {banners.map((src, index) => <img key={src} className={`vg-hero-slide ${index === active ? 'is-active' : ''}`} src={src} alt={`Ювелірна колекція Velvet & Gold — банер ${index + 1}`} aria-hidden={index !== active} />)}
+          </div>
+          <button className="vg-hero-arrow vg-hero-prev" type="button" aria-label="Попередній банер" onClick={() => move(-1)}>‹</button>
+          <button className="vg-hero-arrow vg-hero-next" type="button" aria-label="Наступний банер" onClick={() => move(1)}>›</button>
+          <div className="vg-hero-dots" aria-label="Вибір банера">
+            {banners.map((src, index) => <button key={src} type="button" aria-label={`Показати банер ${index + 1}`} aria-current={index === active ? 'true' : undefined} className={`vg-hero-dot ${index === active ? 'is-active' : ''}`} onClick={() => setActive(index)} />)}
+          </div>
         </div>
       </section>
       <nav className="vg-categories" aria-label="Категорії ювелірних прикрас">
         {categories.map(category => <a className="vg-category" key={category.title} href={category.href}>
           <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{category.icon}</svg>
-          <span>{category.title}</span>
+          <span>{lang==="en"?({"КАБЛУЧКИ":"RINGS","СЕРЕЖКИ":"EARRINGS","КОЛЬЄ":"NECKLACES","БРАСЛЕТИ":"BRACELETS"}[category.title]):category.title}</span>
         </a>)}
       </nav>
     </main>
